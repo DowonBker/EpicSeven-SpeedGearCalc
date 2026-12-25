@@ -1,0 +1,11 @@
+# Executable files
+*.exe
+/main
+/epic7speedcalc
+
+# Object files
+*.o
+*.obj
+
+# Build directory
+/build/
