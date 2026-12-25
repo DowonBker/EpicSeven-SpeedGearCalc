@@ -86,14 +86,16 @@ void enhance_epic(double perc[MAX_SPD]){
     reforge(perc3, 3);
     
     for(int i=0;i<MAX_SPD;i++)
-        perc3[i]*=binomi_probabil(3,3,0.333333)*0.75;
-
+        perc3[i] *= (
+            binomi_probabil(3, 3, 1.0 / 3.0) * 0.75
+            + binomi_probabil(3, 2, 1.0 / 3.0) * 0.25
+        );
     for(int i=0;i<4;i++)
         enh_proc_epic(perc4);
     reforge(perc4, 4);
     
     for(int i=0;i<MAX_SPD;i++)
-        perc4[i]*=binomi_probabil(3,3,0.333333)*0.25;
+        perc4[i]*=binomi_probabil(3,3,1.0/3.0)*0.25;
 
     double sum[MAX_SPD];
     for(int i=0;i<MAX_SPD;i++)
