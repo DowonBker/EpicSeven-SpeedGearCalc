@@ -1,19 +1,47 @@
+
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build for C/C++",
+            "label": "Build EpicSeven-SpeedGearCalc",
+            "type": "shell",
             "command": "gcc",
             "args": [
-                "-o",
-                "main",
+                "-std=c11",
+                "-Wall",
+                "-Wextra",
+                "-g",
                 "src/main.c",
                 "src/calc.c",
                 "src/utils.c",
+                "-o",
+                "epic7speedcalc",
                 "-lm"
-            ]
+            ],
+            "windows": {
+                "args": [
+                    "-std=c11",
+                    "-Wall",
+                    "-Wextra",
+                    "-g",
+                    "-finput-charset=UTF-8",
+                    "-fexec-charset=UTF-8",
+                    "src/main.c",
+                    "src/calc.c",
+                    "src/utils.c",
+                    "-o",
+                    "epic7speedcalc.exe",
+                    "-lm"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
         }
     ]
 }

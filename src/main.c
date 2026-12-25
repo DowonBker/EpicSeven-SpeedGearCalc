@@ -4,9 +4,15 @@
 */
 #include <stdio.h>
 #include "calc.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main(void){
-	
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
 	printf("에픽세븐 속도템 강화 확률 계산 프로그램\n\n");
 	
 	int item_class;
