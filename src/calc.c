@@ -66,15 +66,6 @@ void enhance_lgd(double perc[MAX_SPD]){
     
 }
 
-void enh_epic(int enh_times, double perc[MAX_SPD]){
-    for(int i=0;i<enh_times;i++)
-        enh_proc_epic(perc);
-    reforge(perc, enh_times);
-
-    for(int i=0;i<MAX_SPD;i++)
-        perc[i]*=binomi_probabil(5,enh_times,0.25);
-}
-
 void enhance_epic(double perc[MAX_SPD]){
 
     double perc3[MAX_SPD], perc4[MAX_SPD];
